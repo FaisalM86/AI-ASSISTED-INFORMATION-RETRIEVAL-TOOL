@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Norwegian Educational Regulations RAG System Presentation</title>
+  <style>
+    :root {
+      --bg: #f4f1e8;
+      --panel: #fffdf8;
+      --ink: #1e2a2f;
+      --muted: #57666f;
+      --accent: #0f766e;
+      --accent-2: #c55a11;
+      --line: #d8d0c1;
+      --shadow: 0 18px 50px rgba(34, 42, 48, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at top left, rgba(197, 90, 17, 0.12), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.14), transparent 30%),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    .deck {
+      width: min(1200px, calc(100vw - 48px));
+      margin: 24px auto 32px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    .slide {
+      display: none;
+      background: var(--panel);
+      border: 1px solid rgba(216, 208, 193, 0.9);
+      border-radius: 24px;
+      min-height: 675px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide.active {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.04), transparent 35%),
+        linear-gradient(315deg, rgba(197, 90, 17, 0.05), transparent 40%);
+      pointer-events: none;
+    }
+
+    .slide-header,
+    .slide-body,
+    .slide-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide-header {
+      padding: 40px 48px 12px;
+    }
+
+    .slide-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 48px 28px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .eyebrow {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-family: Arial, sans-serif;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      line-height: 1.08;
+    }
+
+    h1 {
+      font-size: 50px;
+      max-width: 900px;
+    }
+
+    h2 {
+      font-size: 36px;
+      max-width: 900px;
+    }
+
+    h3 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    p, li {
+      font-size: 22px;
+      line-height: 1.42;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 24px;
+    }
+
+    .slide-body {
+      padding: 8px 48px 8px;
+      display: grid;
+      gap: 28px;
+      align-content: start;
+    }
+
+    .two-col {
+      grid-template-columns: 1.08fr 0.92fr;
+      display: grid;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(255, 252, 246, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+    }
+
+    .metric {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+
+    .metric strong {
+      font-size: 38px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.35;
+      font-family: Arial, sans-serif;
+    }
+
+    .image-frame {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fff, #f8f3e8);
+      padding: 16px;
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 14px;
+    }
+
+    .agenda {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 18px;
+    }
+
+    .agenda div {
+      padding: 16px 18px;
+      border-left: 4px solid var(--accent);
+      background: rgba(15, 118, 110, 0.06);
+      border-radius: 14px;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    .title-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .highlight {
+      color: var(--accent-2);
+      font-style: italic;
+    }
+
+    .small {
+      font-size: 18px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+    }
+
+    .speaker-note {
+      font-size: 16px;
+      color: var(--muted);
+      font-family: Arial, sans-serif;
+      border-top: 1px dashed var(--line);
+      padding-top: 12px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .deck {
+        width: 100%;
+        margin: 0;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .slide {
+        display: grid !important;
+        page-break-after: always;
+        break-after: page;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+      <div class="toolbar">
+      <div>Presentation deck for a 10-minute academic presentation. Use arrow keys or the buttons.</div>
+      <div class="controls">
+        <button id="prevBtn" type="button">Previous</button>
+        <div id="counter">1 / 10</div>
+        <button id="nextBtn" type="button">Next</button>
+      </div>
+    </div>
+
+    <section class="slide active">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 1 • Title</div>
+        <h1>Norwegian Educational Regulations RAG System</h1>
+      </div>
+      <div class="slide-body title-grid">
+        <div>
+          <p>This presentation introduces a domain-specific question answering system for Norwegian educational regulations, combining <span class="highlight">retrieval-augmented generation</span>, citation validation, and a structured document management workflow.</p>
+          <div class="agenda">
+            <div>Project Area and Introduction</div>
+            <div>Problem Statement</div>
+            <div>Scope and Limits</div>
+            <div>Research Methodology</div>
+            <div>Data Collection and Processing</div>
+            <div>Implementation and Results</div>
+            <div>Artefact and Evaluation</div>
+            <div>Conclusion</div>
+          </div>
+        </div>
+        <div class="image-frame">
+          <img src="./assets/architecture.svg" alt="Architecture overview of the application" />
+        </div>
+      </div>
+      <div class="slide-footer">
+        <div>Academic presentation</div>
+        <div>1</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 2 • Overview</div>
+        <h2>Project overview</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="card">
+          <ul>
+            <li>The project develops a domain-specific AI system for answering questions about Norwegian educational regulations.</li>
+            <li>It combines document retrieval, answer generation, and citation validation to improve reliability.</li>
+            <li>The application supports both end users, who submit questions, and administrators, who upload and index source documents.</li>
+            <li>The main goal is to provide answers that are not only useful, but also traceable to official source material.</li>
+          </ul>
+        </div>
+        <div class="image-frame">
+          <img src="./assets/architecture.svg" alt="High-level overview of the application architecture" />
+        </div>
+        <div class="speaker-note">Presentation note: use this slide to give the audience a quick mental model of what the system is, who uses it, and why it was built.</div>
+      </div>
+      <div class="slide-footer">
+        <div>High-level system summary</div>
+        <div>2</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 3 • Project Area / Introduction</div>
+        <h2>Domain-specific AI for regulatory information retrieval</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="card">
+          <ul>
+            <li>The application focuses on Norwegian educational regulations, particularly documents originating from official sources such as Lovdata.</li>
+            <li>Users may submit questions in Norwegian or English and receive citation-grounded responses rather than unsupported generative output.</li>
+            <li>The system includes both a public query interface and an administrative interface for uploading, preprocessing, and indexing regulatory documents.</li>
+            <li>From a technical perspective, the artefact is implemented as a full-stack prototype using React, FastAPI, SQLite, Azure OpenAI, and Azure Cognitive Search.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Academic relevance</h3>
+          <p>Regulation-oriented domains require precision, traceability, and interpretability. This makes them a suitable setting for evaluating RAG systems that constrain answer generation through evidence retrieval.</p>
+        </div>
+        <div class="speaker-note">Presentation note: introduce the artefact as a domain-specific AI system developed for a clearly bounded information task.</div>
+      </div>
+      <div class="slide-footer">
+        <div>Project context</div>
+        <div>3</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 4 • Problem Statement</div>
+        <h2>General-purpose chatbots are not reliable enough for regulation questions</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="card">
+          <h3>Main problem</h3>
+          <ul>
+            <li>Educational regulations are formal, detailed, and highly structured around sections and subsections.</li>
+            <li>Users require precise answers supported by verifiable evidence rather than plausible summaries.</li>
+            <li>General-purpose language models may hallucinate, omit source context, or fail to capture domain-specific legal phrasing.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Research question</h3>
+          <p>Can a domain-specific RAG application provide timely, grounded, bilingual answers about Norwegian educational regulations while preserving traceability to the original source material?</p>
+          <p class="small">The proposed solution addresses this through retrieval, constrained generation, and mandatory citation validation.</p>
+        </div>
+        <div class="speaker-note">Presentation note: frame the project as a problem of reliability and trust, not merely information access.</div>
+      </div>
+      <div class="slide-footer">
+        <div>Need for grounded AI</div>
+        <div>4</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 5 • Scope and Limits</div>
+        <h2>Focused prototype with clear boundaries</h2>
+      </div>
+      <div class="slide-body three-col">
+        <div class="card">
+          <h3>Within scope</h3>
+          <ul>
+            <li>PDF upload and extraction</li>
+            <li>Chunking around legal structure</li>
+            <li>Hybrid retrieval</li>
+            <li>RAG answer generation</li>
+            <li>Citation validation</li>
+            <li>Bilingual querying</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Outside scope</h3>
+          <ul>
+            <li>General legal advice</li>
+            <li>Large-scale production deployment</li>
+            <li>Comprehensive national document coverage</li>
+            <li>Long-term user studies</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Current limits</h3>
+          <ul>
+            <li>The current evaluation dataset contains 1 indexed document and 18 retrieval units.</li>
+            <li>Confidence scores remain moderate, even when grounding succeeds.</li>
+            <li>System performance depends on external Azure services and the quality of retrieval.</li>
+          </ul>
+        </div>
+        <div class="speaker-note">Presentation note: present the limitations transparently to strengthen academic credibility.</div>
+      </div>
+      <div class="slide-footer">
+        <div>What the system does and does not claim</div>
+        <div>5</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 6 • Research Methodology</div>
+        <h2>Build, test, and evaluate a working artefact</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="card">
+          <h3>Methodological approach</h3>
+          <ul>
+            <li>Design-oriented prototype development: the artefact was built to address a concrete information retrieval problem.</li>
+            <li>Iterative implementation: retrieval, chunking, answer generation, and validation were developed as distinct service components.</li>
+            <li>Evaluation through system-level metrics, including latency, success rate, grounding rate, and retrieval behavior.</li>
+          </ul>
+        </div>
+        <div class="image-frame">
+          <img src="./assets/pipeline.svg" alt="Pipeline showing ingestion, indexing, and question answering flow" />
+        </div>
+        <div class="speaker-note">Presentation note: if needed, describe this as a design science oriented prototype evaluated through quantitative system metrics.</div>
+      </div>
+      <div class="slide-footer">
+        <div>Method: artefact-centered evaluation</div>
+        <div>6</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 7 • Data Collection / Processing</div>
+        <h2>From regulation PDF to searchable retrieval units</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="card">
+          <ul>
+            <li>Documents are uploaded through the administrative interface and stored locally.</li>
+            <li>Text is extracted from PDF files using <code>pdfplumber</code>.</li>
+            <li>Preprocessing separates documents according to section markers such as <code>§</code> and subsections such as <code>ledd</code>.</li>
+            <li>Each retrieval unit is assigned metadata and a unique paragraph identifier.</li>
+            <li>Embeddings are generated and stored in Azure Cognitive Search to support hybrid retrieval.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Observed dataset in the current evaluation</h3>
+          <ul>
+            <li>1 indexed regulation document</li>
+            <li>18 indexed chunks</li>
+            <li>Average chunk size: 2,877 characters</li>
+            <li>Indexing completion: 100%</li>
+          </ul>
+        </div>
+        <div class="speaker-note">Presentation note: emphasize that preprocessing preserves legal structure rather than relying on arbitrary fixed-size chunks.</div>
+      </div>
+      <div class="slide-footer">
+        <div>Data ingestion and preprocessing</div>
+        <div>7</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 8 • Implementation</div>
+        <h2>Three-layer architecture with grounded answer generation</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="image-frame">
+          <img src="./assets/architecture.svg" alt="Architecture with frontend, backend, database, and Azure services" />
+        </div>
+        <div class="card">
+          <ul>
+            <li><strong>Frontend:</strong> React-based interface for query submission and administrative operations.</li>
+            <li><strong>Backend:</strong> FastAPI services for query normalization, indexing, retrieval, and RAG orchestration.</li>
+            <li><strong>Data layer:</strong> SQLite and local storage for metadata, extracted text, and document status.</li>
+            <li><strong>AI layer:</strong> Azure OpenAI for embeddings and answer generation, and Azure Cognitive Search for hybrid retrieval.</li>
+            <li><strong>Validation layer:</strong> generated answers must cite retrieved paragraph identifiers before being accepted as grounded.</li>
+          </ul>
+        </div>
+        <div class="speaker-note">Presentation note: stress that citation validation is a core architectural component rather than a supplementary feature.</div>
+      </div>
+      <div class="slide-footer">
+        <div>System implementation</div>
+        <div>8</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 9 • Results / Analysis</div>
+        <h2>Fast responses and strong grounding in the current test set</h2>
+      </div>
+      <div class="slide-body">
+        <div class="three-col">
+          <div class="card metric">
+            <strong>34</strong>
+            <span>Total queries recorded in the evaluation log</span>
+          </div>
+          <div class="card metric">
+            <strong>1.31s</strong>
+            <span>Average response time across recorded queries</span>
+          </div>
+          <div class="card metric">
+            <strong>100%</strong>
+            <span>Successful queries with no recorded failures</span>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="image-frame">
+            <img src="./assets/results.svg" alt="Results chart with query volume, response time, and grounding metrics" />
+          </div>
+          <div class="card">
+            <h3>Interpretation</h3>
+            <ul>
+              <li>22 RAG queries produced 22 grounded answers, corresponding to a 100% grounding rate in the current dataset.</li>
+              <li>Hybrid search was used in 88.2% of recorded queries, indicating that it was the dominant retrieval strategy.</li>
+              <li>The average confidence score was 0.68, suggesting that grounding was reliable, while answer robustness may still be improved.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="speaker-note">Presentation note: present these findings as promising prototype evidence rather than conclusive proof of general performance.</div>
+      </div>
+      <div class="slide-footer">
+        <div>Performance and behavior</div>
+        <div>9</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 10 • Artefact and Evaluation</div>
+        <h2>The final artefact is both a user tool and an evaluated technical prototype</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="card">
+          <h3>Artefact delivered</h3>
+          <ul>
+            <li>A searchable web application for regulation-oriented queries</li>
+            <li>An administrative dashboard for upload, preprocessing, and indexing</li>
+            <li>A grounded RAG pipeline with citation validation</li>
+            <li>A metrics and reporting workflow to support evaluation</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Evaluation summary</h3>
+          <ul>
+            <li>Functional success: document ingestion, indexing, retrieval, and answer generation operate end to end.</li>
+            <li>Quality success: all evaluated RAG answers were grounded in retrieved citations.</li>
+            <li>Primary weakness: the evaluation scale remains small, limiting external validity.</li>
+            <li>Recommended next step: expand the document corpus and compare retrieval quality across more representative queries.</li>
+          </ul>
+        </div>
+        <div class="speaker-note">Presentation note: use this slide to connect the implemented artefact to academic evaluation criteria.</div>
+      </div>
+      <div class="slide-footer">
+        <div>What was built and how it was assessed</div>
+        <div>10</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-header">
+        <div class="eyebrow">Slide 11 • Conclusion</div>
+        <h2>Conclusion and suggested closing message</h2>
+      </div>
+      <div class="slide-body two-col">
+        <div class="card">
+          <ul>
+            <li>The project demonstrates that RAG is a practical approach for improving the trustworthiness of AI-generated answers in a regulation-intensive domain.</li>
+            <li>The main contribution lies not only in retrieval, but in the integration of retrieval, bilingual access, and citation enforcement.</li>
+            <li>The prototype is technically successful and academically defensible, while future work should focus on larger datasets and broader evaluation.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Suggested closing statement</h3>
+          <p>"This project indicates that domain-specific AI systems become substantially more reliable when answer generation is constrained by retrieval, structure, and evidence."</p>
+          <p class="small">Optional conclusion: transition into a short demonstration of one query and one administrative workflow.</p>
+        </div>
+        <div class="speaker-note">Presentation note: close concisely and transition to questions or a brief demonstration.</div>
+      </div>
+      <div class="slide-footer">
+        <div>Questions</div>
+        <div>11</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const counter = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let current = 0;
+
+    function render() {
+      slides.forEach((slide, index) => slide.classList.toggle("active", index === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+    }
+
+    function next() {
+      current = (current + 1) % slides.length;
+      render();
+    }
+
+    function prev() {
+      current = (current - 1 + slides.length) % slides.length;
+      render();
+    }
+
+    nextBtn.addEventListener("click", next);
+    prevBtn.addEventListener("click", prev);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "PageDown" || event.key === " ") {
+        event.preventDefault();
+        next();
+      }
+      if (event.key === "ArrowLeft" || event.key === "PageUp") {
+        event.preventDefault();
+        prev();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

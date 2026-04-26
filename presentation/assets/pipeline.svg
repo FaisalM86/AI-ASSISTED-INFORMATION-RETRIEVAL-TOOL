@@ -1,0 +1,49 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="32" fill="#F8F4EA"/>
+  <rect x="52" y="70" width="1096" height="580" rx="28" fill="#FFFDF8" stroke="#D8D0C1" stroke-width="2"/>
+  <text x="92" y="124" fill="#0F766E" font-family="Arial, sans-serif" font-size="26" font-weight="700">Research and Processing Pipeline</text>
+  <text x="92" y="158" fill="#57666F" font-family="Arial, sans-serif" font-size="18">Build the artefact, process documents, then evaluate system behavior</text>
+
+  <rect x="92" y="230" width="180" height="230" rx="20" fill="#E7F5F3" stroke="#0F766E" stroke-width="2"/>
+  <text x="118" y="276" fill="#0F766E" font-family="Arial, sans-serif" font-size="24" font-weight="700">1. Collect</text>
+  <text x="118" y="322" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Upload PDFs</text>
+  <text x="118" y="356" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Store metadata</text>
+  <text x="118" y="390" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Extract text</text>
+
+  <rect x="318" y="230" width="180" height="230" rx="20" fill="#FFF0E6" stroke="#C55A11" stroke-width="2"/>
+  <text x="344" y="276" fill="#C55A11" font-family="Arial, sans-serif" font-size="24" font-weight="700">2. Process</text>
+  <text x="344" y="322" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Chunk by §</text>
+  <text x="344" y="356" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Split by ledd</text>
+  <text x="344" y="390" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Create IDs</text>
+
+  <rect x="544" y="230" width="180" height="230" rx="20" fill="#EAF4FB" stroke="#2B6CB0" stroke-width="2"/>
+  <text x="570" y="276" fill="#2B6CB0" font-family="Arial, sans-serif" font-size="24" font-weight="700">3. Index</text>
+  <text x="570" y="322" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Generate embeddings</text>
+  <text x="570" y="356" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Upload vectors</text>
+  <text x="570" y="390" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Enable search</text>
+
+  <rect x="770" y="230" width="180" height="230" rx="20" fill="#F3ECFF" stroke="#7C3AED" stroke-width="2"/>
+  <text x="796" y="276" fill="#7C3AED" font-family="Arial, sans-serif" font-size="24" font-weight="700">4. Answer</text>
+  <text x="796" y="322" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Retrieve chunks</text>
+  <text x="796" y="356" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Generate response</text>
+  <text x="796" y="390" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="19">Validate citations</text>
+
+  <rect x="996" y="230" width="112" height="230" rx="20" fill="#F2F4F7" stroke="#57666F" stroke-width="2"/>
+  <text x="1016" y="276" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="24" font-weight="700">5.</text>
+  <text x="1016" y="316" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="20">Log</text>
+  <text x="1016" y="350" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="20">Analyze</text>
+  <text x="1016" y="384" fill="#1E2A2F" font-family="Arial, sans-serif" font-size="20">Report</text>
+
+  <path d="M272 345H306" stroke="#57666F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M498 345H532" stroke="#57666F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M724 345H758" stroke="#57666F" stroke-width="5" stroke-linecap="round"/>
+  <path d="M950 345H984" stroke="#57666F" stroke-width="5" stroke-linecap="round"/>
+
+  <polygon points="306,345 290,335 290,355" fill="#57666F"/>
+  <polygon points="532,345 516,335 516,355" fill="#57666F"/>
+  <polygon points="758,345 742,335 742,355" fill="#57666F"/>
+  <polygon points="984,345 968,335 968,355" fill="#57666F"/>
+
+  <rect x="202" y="520" width="796" height="74" rx="20" fill="#1E2A2F"/>
+  <text x="230" y="565" fill="#FFFDF8" font-family="Arial, sans-serif" font-size="22" font-weight="700">Method summary: build a working prototype, instrument it, and evaluate it using retrieval and grounding metrics.</text>
+</svg>

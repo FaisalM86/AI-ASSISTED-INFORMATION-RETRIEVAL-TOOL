@@ -1,0 +1,60 @@
+{
+  "generated_at": "2026-02-12T10:30:03.042813",
+  "dataset": {
+    "documents": {
+      "total": 1,
+      "lovdata": 1,
+      "nokut": 0,
+      "by_status": {
+        "indexed": 1
+      }
+    },
+    "chunks": {
+      "total": 18,
+      "indexed": 18,
+      "not_indexed": 0,
+      "indexing_percentage": 100.0
+    },
+    "chunk_size": {
+      "average_characters": 2877,
+      "min_characters": 992,
+      "max_characters": 3771
+    }
+  },
+  "configuration": {
+    "top_k_default": 3,
+    "top_k_max": 20,
+    "embedding_model": "text-embedding-ada-002",
+    "embedding_dimensions": 1536,
+    "llm_model": "gpt-4o-mini",
+    "temperature": 0.3,
+    "max_tokens": 500
+  },
+  "metrics": {
+    "total_queries": 34,
+    "successful_queries": 34,
+    "failed_queries": 0,
+    "failed_percentage": 0.0,
+    "response_time": {
+      "average_ms": 1312.0367527008057,
+      "min_ms": 93.18089485168457,
+      "max_ms": 2581.3748836517334
+    },
+    "rag_metrics": {
+      "total_rag_queries": 22,
+      "grounded_answers": 22,
+      "grounding_rate": 100.0,
+      "average_confidence": 0.6809272727272728,
+      "average_citations_per_answer": 1.0
+    },
+    "search_modes": {
+      "hybrid_search_count": 30,
+      "semantic_search_count": 4,
+      "hybrid_percentage": 88.23529411764706
+    },
+    "retrieval_metrics": {
+      "average_results_returned": 5.117647058823529,
+      "average_top_relevance_score": 1.0
+    }
+  }
+}
