@@ -7,9 +7,7 @@ This project is a full-stack question answering system for Norwegian educational
 ```text
 .
 ├── backend/      # API, database, document processing
-├── frontend/     # User interface
-├── diagrams/     # Architecture assets
-└── presentation/ # Presentation assets
+└── frontend/     # User interface
 ```
 
 ## Requirements
