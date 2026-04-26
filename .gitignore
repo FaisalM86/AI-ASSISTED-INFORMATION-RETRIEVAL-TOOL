@@ -87,19 +87,9 @@ out/
 *~
 .DS_Store
 
-# AI markers and metadata
-.claude/
-.cursor/
-.aider*
-*.ai.md
-*_ai_*
-.copilot/
-.augment/
 
-# Markdown files (except README.md files)
-*.md
-!README.md
-!**/README.md
+
+
 
 # Testing
 .coverage
