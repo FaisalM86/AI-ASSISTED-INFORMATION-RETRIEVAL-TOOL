@@ -28,8 +28,8 @@ Install these before starting:
 Clone the repository:
 
 ```bash
-git clone https://github.com/<your-username>/<your-repository>.git
-cd AI_quctions
+git clone https://github.com/FaisalM86/AI-ASSISTED-INFORMATION-RETRIEVAL-TOOL.git
+cd AI-ASSISTED-INFORMATION-RETRIEVAL-TOOL
 ```
 
 Or download it as a ZIP from GitHub, extract it, and open a terminal in the project folder.
